@@ -1,3 +1,4 @@
 module
 
-import LeanToTest.Relation.FunctionGraph
+public import LeanToTest.CocartesianFunctor
+public import LeanToTest.Relation.FunctionGraph
