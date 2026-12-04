@@ -37,6 +37,7 @@ So `Function.graph_comp : graph (f ∘ g) = graph g ○ graph f`, and `f.graph �
 | `Function.graph` | `(α → β) → SetRel α β`, `{(a, b) \| f a = b}` | `Mathlib/Basic/Rel.lean:567` |
 | `Function.mem_graph` | `a ~[f.graph] b ↔ f a = b` (simp) | `Mathlib/Basic/Rel.lean:569` |
 | `Function.graph_injective` | `Injective graph` | `Mathlib/Basic/Rel.lean:571` |
+| `Function.graph_inj` | `f.graph = g.graph ↔ f = g` (simp) | `Mathlib/Basic/Rel.lean:574` |
 | `Function.graph_id` | `graph id = SetRel.id` | `Mathlib/Basic/Rel.lean:576` |
 | `SetRel.exists_graph_eq_iff` | `(∃! f, graph f = R) ↔ ∀ a, ∃! b, a ~[R] b` | `Mathlib/Basic/Rel.lean:589` |
 | `Equiv.graph_inv` | `(f.symm).graph = (f : α → β).graph.inv` for `f : α ≃ β` | `Mathlib/Basic/Rel.lean:586` |
@@ -69,6 +70,7 @@ Verdict: **already formalized**.
 | `Relation.fun_eq_comp` | `(f · = ·) ∘r r = (r <| f ·)` (simp) | `Mathlib/Logic/Relation.lean:159` |
 | `Relation.comp_eq_fun` | `r ∘r (· = f ·) = (r · <| f ·)` (simp) | `Mathlib/Logic/Relation.lean:151` |
 | `Set.image_eq`, `Set.preimage_eq` | image and preimage of `f` are those of `f.graph` | `Mathlib/Basic/Rel.lean:596`, `:599` |
+| `Set.preimage_eq_core` | `f ⁻¹' s = f.graph.core s` | `Mathlib/Basic/Rel.lean:602` |
 
 For Prop-valued relations: **already formalized**, on both sides. `Relation.fun_eq_comp` is Mathlib's; the pointwise statement `Relation.Comp (fun x y => f x = y) r a c ↔ r (f a) c` is one `rw` of it (tested). It is a good learner exercise and regression check, and must not be presented as a new result.
 
@@ -114,7 +116,7 @@ The axiom sets are pinned with `#guard_msgs` in `LeanToTest/Relation/FunctionGra
 
 The relational facts above are what companions and conjoints *become* in the double category of relations. They do not formalize companions or conjoints. That double category is thin: a cell from `N : SetRel α γ` to `M : SetRel β δ` with vertical boundaries `f`, `g` is the proposition `N ⊆ Prod.map f g ⁻¹' M`. So the binding cells exist trivially, Shulman's equations (4.3)–(4.4) hold by proof irrelevance, and the cartesian factorisation through the restriction is `Iff.rfl` (tested, with that caveat). None of this is evidence for Theorem 4.1, where cells carry data.
 
-To state and prove Theorem 4.1 (iii) ⇒ (i) of Shulman, *Framed Bicategories and Monoidal Fibrations* (arXiv:0706.1286v2, printed pp. 15–17), the following are still needed. The labels T0–T7 follow the prove.how experiment plan; **all are open**:
+To state and prove Theorem 4.1 (iii) ⇒ (i) of Shulman, *Framed Bicategories and Monoidal Fibrations* (arXiv:0706.1286v2, printed pp. 15–17), the following are still needed. The labels T0–T7 are defined by this list; **all are open in this repository**:
 
 1. **T0** A pseudo double category interface: objects, vertical category, horizontal arrows with composition `⊙` and units, cells with four boundaries, vertical and horizontal pasting, and associator/unitor isomorphisms that are globular cells satisfying coherence. Either a definition, or a justified strictification with the general case recovered.
 2. **T1** Companion and conjoint data for a vertical arrow `f`: horizontal arrows `₍f₎B`, `B₍f₎` and the four binding cells, with equations (4.3) and (4.4) as stated hypotheses.

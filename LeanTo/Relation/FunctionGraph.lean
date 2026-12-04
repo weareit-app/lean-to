@@ -32,7 +32,7 @@ The pinned Mathlib has no `SetRel` form for `Function.graph`; that gap is what t
 See `docs/audits/function-graphs-and-relational-composition.md`.
 -/
 
-@[expose] public section
+public section
 
 open scoped SetRel
 
